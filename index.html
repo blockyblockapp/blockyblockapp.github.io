@@ -3,19 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blocky Block</title>
-  <meta name="description" content="Blocky Block, a free block puzzle game for iPhone.">
+  <title>Blocky Block: clear the UFO's shape puzzles</title>
+  <meta name="description" content="A UFO burns a shape into the board. Clear every marked cell before your trays run out. Blocky Block is a free puzzle game with 111 shapes, ten special pieces and three powers.">
+  <meta name="theme-color" content="#121A33">
+  <meta property="og:title" content="Blocky Block">
+  <meta property="og:description" content="Clear the UFO's shape puzzles">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blockyblockapp.github.io/">
+  <meta property="og:image" content="https://blockyblockapp.github.io/images/share.jpg">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Blocky Block</h1>
-    <p>A free block puzzle game for iPhone. Drag pieces onto the board, fill rows and columns to clear them, and build combos for a high score.</p>
+  <header class="hero">
+    <h1><img src="images/header.webp" width="1800" height="806" alt="Blocky Block"></h1>
+  </header>
 
-    <div class="card">
+  <main class="home">
+    <section class="intro">
+      <p class="tagline">Clear the UFO's shape puzzles</p>
+      <p>A UFO swoops in and burns a shape into the board. Clear every marked cell before your trays run out, and it comes back with a harder one.</p>
+      <p>Blocky Block is a free puzzle game for your phone. There's no score to chase: your record is the highest level you reach.</p>
+    </section>
+
+    <section class="feature">
+      <img class="shot" src="images/ufo.webp" width="560" height="1218" alt="A UFO's beam burning a heart shape into the board, one cell at a time">
+      <div>
+        <h2>Every level is a shape</h2>
+        <p>There are 111 of them, from a small square to a rocket, a heart, an alien and the full board.</p>
+        <ol>
+          <li>The UFO marks the shape's cells with dashed gold squares.</li>
+          <li>Drag pieces onto the 8x8 board, and fill rows or columns through the marks to clear them. Special pieces and powers can knock marked tiles out too.</li>
+          <li>Each level gives you a set number of trays. Clear every mark before they run out, and the UFO burns in the next shape.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ten special pieces</h2>
+      <p>There's at least one in every tray, and each one plays by its own rule.</p>
+      <ul class="pieces">
+        <li><img src="images/magnet.png" width="72" height="72" alt=""><div><h3>Magnet</h3><p>Pulls the tiles in its rows and columns toward it.</p></div></li>
+        <li><img src="images/pickaxe.png" width="72" height="72" alt=""><div><h3>Pickaxe</h3><p>Digs out every column it covers.</p></div></li>
+        <li><img src="images/laser.png" width="72" height="72" alt=""><div><h3>Laser</h3><p>Drop it on a tile to blast every tile of that color.</p></div></li>
+        <li><img src="images/worm.png" width="72" height="72" alt=""><div><h3>Worm</h3><p>Eats the tiles of its color that it touches, and every one joined to them.</p></div></li>
+        <li><img src="images/spin.png" width="72" height="72" alt=""><div><h3>Spin</h3><p>Tap to spin through the pieces, then tap again to stop on one.</p></div></li>
+        <li><img src="images/explosive.png" width="72" height="72" alt=""><div><h3>Explosive</h3><p>Blows away every tile beside it.</p></div></li>
+        <li><img src="images/radioactive.png" width="72" height="72" alt=""><div><h3>Radioactive</h3><p>Clear a line with it to leave glowing cells that help complete more.</p></div></li>
+        <li><img src="images/shake.png" width="72" height="72" alt=""><div><h3>Shake</h3><p>Drops tiles down to fill gaps.</p></div></li>
+        <li><img src="images/rotating.png" width="72" height="72" alt=""><div><h3>Rotating</h3><p>Tap to turn it before you place it.</p></div></li>
+        <li><img src="images/swappable.png" width="72" height="72" alt=""><div><h3>Swappable</h3><p>Tap to switch between three shapes.</p></div></li>
+      </ul>
+      <div class="shots">
+        <img class="shot" src="images/laser-shot.webp" width="560" height="1218" loading="lazy" alt="A laser blasting every red tile on the board">
+        <img class="shot" src="images/worm-shot.webp" width="560" height="1218" loading="lazy" alt="An alien worm eating a trail of pink tiles">
+        <img class="shot" src="images/level-up.webp" width="560" height="1218" loading="lazy" alt="Level 25 starting as the UFO burns in the next shape">
+      </div>
+    </section>
+
+    <section class="feature flip">
+      <div class="pair">
+        <img class="shot" src="images/black-hole.webp" width="560" height="1218" loading="lazy" alt="A black hole swallowing every tile on the board">
+        <img class="shot" src="images/meteor-shower.webp" width="560" height="1218" loading="lazy" alt="Burning meteors crashing into the board">
+      </div>
+      <div>
+        <h2>Three powers and an undo</h2>
+        <p>Clear a level with trays to spare to charge your powers. Empty the whole board to fill one at once.</p>
+        <dl>
+          <dt>New Tray</dt>
+          <dd>Deals you a fresh tray of pieces.</dd>
+          <dt>Meteor Shower</dt>
+          <dd>Meteors crash down and knock out tiles, aiming for the marks.</dd>
+          <dt>Black Hole</dt>
+          <dd>Swallows every tile on the board.</dd>
+          <dt>Undo</dt>
+          <dd>Clear four lines to charge it, then take back a move you regret.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <h2>Good to know</h2>
+      <ul class="facts">
+        <li>Your game saves automatically, so you can stop anytime.</li>
+        <li>It plays offline, with no account.</li>
+        <li>It's free and supported by ads, with no in-app purchases.</li>
+        <li>The art and sounds are our own, made for this game.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="support">
       <h2>Support</h2>
       <p>Questions, feedback or problems? Email <a href="mailto:blockyblockapp@gmail.com">blockyblockapp@gmail.com</a>.</p>
-    </div>
+    </section>
 
     <footer>
       <a href="privacy">Privacy Policy</a>

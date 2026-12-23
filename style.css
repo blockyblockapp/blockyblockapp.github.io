@@ -1,33 +1,88 @@
+/* The game's look: ink navy page with faint dots, cream borders, gold and pink. */
+@font-face { font-family: "Bangers"; src: url("fonts/Bangers_400Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url("fonts/Fredoka_400Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url("fonts/Fredoka_600SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 :root {
-  --bg: #14093a;
-  --card: #22125a;
-  --text: #f4f0ff;
-  --soft: #c9bff0;
+  --bg: #121a33;
+  --card: #1b2546;
+  --ink: #0b0f1e;
+  --paper: #fff3d9;
+  --text: #ffffff;
+  --soft: #d5dcf2;
   --gold: #ffd23f;
   --pink: #ff4fc3;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg) radial-gradient(circle, rgba(120, 150, 255, 0.16) 0 22%, transparent 30%) 0 0 / 14px 14px;
   color: var(--text);
-  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 18px/1.6 "Fredoka", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Fredoka joins "fi" into a shape that reads as "fl". */
+  font-variant-ligatures: none;
 }
 main {
   max-width: 720px;
   margin: 0 auto;
-  padding: 40px 16px 64px;
+  padding: 40px 20px 64px;
 }
-h1 { color: var(--gold); font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
-h2 { color: var(--pink); font-size: 1.25rem; margin: 32px 0 8px; }
-p, li { color: var(--soft); }
-strong { color: var(--text); }
-a { color: var(--gold); }
+main.home { max-width: 1040px; }
+h1, h2, h3, dt { font-family: "Bangers", "Fredoka", system-ui, sans-serif; font-weight: 400; letter-spacing: 0.03em; line-height: 1.15; text-wrap: balance; }
+h1 { color: var(--gold); font-size: 2.4rem; margin: 0 0 8px; }
+h2 { color: var(--gold); font-size: 1.7rem; margin: 32px 0 8px; }
+h3, dt { color: var(--text); font-size: 1.3rem; margin: 0; }
+p, li, dd { color: var(--soft); }
+strong { color: var(--text); font-weight: 600; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 .muted { font-size: 0.9rem; opacity: 0.8; }
 .card {
   background: var(--card);
-  border-radius: 16px;
-  padding: 20px;
+  border: 4px solid var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--ink), 9px 9px 0 4px var(--pink);
+  padding: 20px 24px;
   margin: 24px 0;
 }
+.card h2 { margin-top: 0; }
+.card p { margin: 0; overflow-wrap: anywhere; }
 footer { margin-top: 48px; font-size: 0.9rem; color: var(--soft); }
+
+/* Home page */
+.hero { border-bottom: 4px solid var(--paper); box-shadow: 0 4px 0 var(--ink); }
+.hero h1 { margin: 0; }
+.hero img { display: block; width: 100%; height: clamp(260px, 42vw, 520px); object-fit: cover; object-position: 50% 30%; }
+.home section { margin: 0 0 72px; }
+.home h2 { font-size: clamp(2rem, 5vw, 2.7rem); margin: 0 0 12px; }
+.intro { max-width: 680px; }
+.intro p { font-size: 1.15rem; margin: 0 0 14px; }
+.intro .tagline { font: 400 clamp(2.2rem, 7vw, 3.4rem)/1.1 "Bangers", "Fredoka", sans-serif; letter-spacing: 0.03em; color: var(--gold); text-wrap: balance; }
+.shot { display: block; width: 100%; height: auto; border: 4px solid var(--paper); border-radius: 18px; box-shadow: 0 0 0 4px var(--ink); }
+.feature { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: center; }
+.feature.flip { grid-template-columns: 1fr 1fr; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.feature ol { padding-left: 1.3em; margin: 16px 0 0; }
+.feature li { margin-bottom: 12px; padding-left: 4px; }
+.feature li::marker { color: var(--gold); font-weight: 600; }
+.pieces { list-style: none; padding: 0; margin: 28px 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+.pieces li { display: flex; gap: 16px; align-items: center; }
+.pieces img { flex: none; }
+.pieces p { margin: 2px 0 0; line-height: 1.4; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: space-between; gap: 24px; }
+dl { margin: 20px 0 0; }
+dt { color: var(--pink); }
+dd { margin: 0 0 16px; }
+.facts { padding-left: 1.2em; margin: 0; }
+.facts li { margin-bottom: 6px; }
+.facts li::marker { color: var(--pink); }
+
+@media (max-width: 760px) {
+  main { padding-top: 32px; }
+  .home section { margin-bottom: 56px; }
+  .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; }
+  .feature > .shot { max-width: 260px; margin: 0 auto; }
+  .pieces { grid-template-columns: 1fr; gap: 20px; }
+  .shots { gap: 12px; }
+  .pair { gap: 16px; }
+  .shots .shot, .pair .shot { border-width: 3px; border-radius: 12px; box-shadow: 0 0 0 3px var(--ink); }
+}
